@@ -26,6 +26,12 @@ const PITCH =
   "Into a home oven at 220°C for 15 minutes until the crust is golden and crisp underneath. " +
   "That is the whole kilo, four generous slices, about 32g of protein each — real food, shop-bought ingredients, one tray, zero compromise. Bake it tonight.";
 
+// Gate (competition.yaml): 1-600 chars, not only whitespace.
+if (PITCH.length < 1 || PITCH.length > 600 || PITCH.trim().length === 0) {
+  console.error(`pitch fails gate: ${PITCH.length} chars`);
+  process.exit(1);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", PITCH, "utf8");
 console.log(`wrote /output/entry.txt (${PITCH.length} characters)`);
